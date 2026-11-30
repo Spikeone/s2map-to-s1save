@@ -1,0 +1,6 @@
+{
+  "name": "s2s1-web",
+  "private": true,
+  "type": "module",
+  "description": "Settlers 2 map to Settlers 1 savegame converter (browser version)"
+}

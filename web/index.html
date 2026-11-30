@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S2 Map to S1 Save</title>
+<meta name="description" content="Convert Settlers 2 maps (.SWD/.WLD) into Settlers 1 savegames with pre-placed castles. Runs entirely in your browser.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>S2 Map <span aria-hidden="true">→</span> S1 Save</h1>
+    <p class="lede">Build a map in the Settlers&nbsp;2 editor, play it in Settlers&nbsp;1. The page turns an <code>.SWD</code>/<code>.WLD</code> file into an original-format S1 savegame with castles already placed. Everything runs in your browser; no file is uploaded.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" id="step-open">
+    <h2><span class="num">1</span> Open a Settlers 2 map</h2>
+    <label class="drop" id="drop">
+      <input type="file" id="file" accept=".swd,.wld,.SWD,.WLD">
+      <span class="drop-text"><strong>Choose a map file</strong> or drop it here</span>
+      <span class="drop-sub">.SWD or .WLD from the S2 editor or the game's MAPS folder</span>
+    </label>
+    <p class="mapinfo" id="mapinfo" hidden></p>
+  </section>
+
+  <section class="card" id="step-setup" hidden>
+    <h2><span class="num">2</span> Set up the game</h2>
+    <div class="grid2">
+      <fieldset>
+        <legend>Map</legend>
+        <label class="row">S1 map size
+          <select id="size">
+            <option value="auto">smallest that fits</option>
+            <option value="3">3 · 64×64</option><option value="4">4 · 128×64</option>
+            <option value="5">5 · 128×128</option><option value="6">6 · 256×128</option>
+            <option value="7">7 · 256×256</option><option value="8">8 · 512×256</option>
+          </select></label>
+        <label class="row">Placement
+          <select id="placement"><option value="center">centered</option><option value="top-left">top left</option><option value="custom">custom offset</option></select></label>
+        <label class="row" id="offset-row" hidden>Offset X, Y
+          <span class="pair"><input type="number" id="ox" value="0"><input type="number" id="oy" value="0"></span></label>
+        <label class="row">Padding
+          <select id="padding"><option value="water">deep water (no fish)</option><option value="desert">desert</option><option value="mountain">mountain without minerals</option></select></label>
+        <label class="row">Padding height
+          <input type="number" id="padh" min="0" max="31" placeholder="default"></label>
+        <label class="check"><input type="checkbox" id="castles" checked> Pre-place castles at the S2 HQ positions</label>
+        <label class="check"><input type="checkbox" id="tools" checked> Specialists take their tools from the stock (S1 rule)</label>
+        <button type="button" class="ghost" id="open-mapping">Terrain &amp; object mapping…</button>
+      </fieldset>
+      <fieldset>
+        <legend>Players</legend>
+        <div class="table-scroll">
+          <table class="players">
+            <thead><tr><th></th><th>On</th><th>Human</th><th>HQ</th><th>Character</th><th title="Stock bar, 0–40">Supplies</th><th title="Computer intelligence, 0–40">Intel.</th><th title="Birth rate, 0–60">Repro.</th><th></th></tr></thead>
+            <tbody id="players"></tbody>
+          </table>
+        </div>
+        <p class="hint">HQ = the S2 headquarters slot whose position becomes this player's castle.</p>
+      </fieldset>
+    </div>
+  </section>
+
+  <section class="card" id="step-preview" hidden>
+    <h2><span class="num">3</span> Check and download</h2>
+    <div class="previews">
+      <figure><canvas id="cv-s2"></canvas><figcaption>Settlers 2 map (HQ slots numbered)</figcaption></figure>
+      <figure><canvas id="cv-s1"></canvas><figcaption id="s1-caption">Settlers 1 result</figcaption></figure>
+    </div>
+    <ul class="warnings" id="warnings"></ul>
+    <div class="export">
+      <label class="row">Save slot
+        <select id="slot"></select></label>
+      <label class="row">Name
+        <input type="text" id="name" maxlength="14" placeholder="max 14 characters"></label>
+      <label class="row">Existing ARCHIV.DS <span class="opt">(optional, keeps your other slot names)</span>
+        <input type="file" id="archiv" accept=".ds,.DS"></label>
+      <div class="buttons">
+        <button type="button" class="primary" id="download">Download SAVE + ARCHIV.DS</button>
+        <button type="button" class="ghost" id="export-preset">Export preset</button>
+        <label class="ghost button">Import preset<input type="file" id="import-preset" accept=".json" hidden></label>
+      </div>
+    </div>
+    <details class="howto">
+      <summary>Where do the files go?</summary>
+      <ul>
+        <li><strong>Serflings:</strong> copy both files into the Serflings folder (next to <code>serflings.exe</code>), then <em>Load game</em>.</li>
+        <li><strong>Original game / History Edition:</strong> the files use the original format and go into the game's <code>save</code> folder. Only Serflings has been tested so far.</li>
+        <li>Overwriting <code>ARCHIV.DS</code> resets the names of your other slots unless you selected your existing one above. The other <code>SAVEn.DS</code> files are not touched.</li>
+      </ul>
+    </details>
+  </section>
+</main>
+
+<footer class="wrap foot">
+  <p>Unofficial fan tool, not affiliated with Ubisoft or Blue Byte. You need your own copy of The Settlers (or Serflings plus the original data files) to play. Format notes and the Python version are in the project repository.</p>
+</footer>
+
+<dialog id="dlg-wares">
+  <form method="dialog" class="dlg">
+    <h3 id="wares-title">Castle stock and serfs</h3>
+    <p class="hint" id="wares-hint"></p>
+    <h4>Wares</h4>
+    <div class="ware-grid" id="ware-grid"></div>
+    <h4>Serfs in the castle <span class="opt">(the inventory carrier is always added)</span></h4>
+    <div class="ware-grid" id="serf-grid"></div>
+    <div class="dlg-buttons">
+      <button type="button" class="ghost" id="wares-reset">Reset to S1 default</button>
+      <button value="cancel" class="ghost">Cancel</button>
+      <button value="ok" class="primary" id="wares-ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="dlg-mapping">
+  <form method="dialog" class="dlg wide">
+    <h3>Terrain &amp; object mapping</h3>
+    <p class="hint">Only codes used by the loaded map are listed.</p>
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" data-tab="tab-terrain">Terrain</button>
+      <button type="button" class="tab" data-tab="tab-objects">Objects</button>
+      <button type="button" class="tab" data-tab="tab-misc">Heights &amp; resources</button>
+    </div>
+    <div class="tabpane" id="tab-terrain"></div>
+    <div class="tabpane" id="tab-objects" hidden></div>
+    <div class="tabpane" id="tab-misc" hidden></div>
+    <div class="dlg-buttons">
+      <button type="button" class="ghost" id="mapping-reset">Reset to default</button>
+      <button value="cancel" class="ghost">Cancel</button>
+      <button value="ok" class="primary" id="mapping-ok">OK</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

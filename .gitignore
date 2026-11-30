@@ -1,0 +1,24 @@
+# third-party / game data (not ours to redistribute)
+*.zip
+serflings-2.3.0/
+s1demo/
+templates/history/
+*.PA
+*.pa
+
+# build / runtime
+__pycache__/
+*.pyc
+tools/*.class
+
+# local test fixtures (not ours to publish)
+web/test/_local/
+
+# Settlers maps are Blue Byte's / their authors' - never publish them
+*.swd
+*.SWD
+*.wld
+*.WLD
+
+# local tool config
+.claude/

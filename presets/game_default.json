@@ -1,0 +1,17 @@
+{
+  "_comment": "Game setup. 'place_castles': true pre-places castles at the S2 HQ positions; false leaves castle placement to the players (normal S1 start). Per player: hq_slot = S2 HQ index (0-6); face 1-12 = computer characters (1 Lady Amalie, 2 Kumpy Onefinger, 3 Balduin, 4 Frollin, 5 Kallina, 6 Rasparuk, 7 Count Aldaba, 8 King Rolph VII, 9 Homen Doublehorn, 10 Sollok, 11/12 player A/B), human players use face 0; supplies 0-40, intelligence 0-40, reproduction 0-60. 'wares' overrides single castle stock counts after the supplies preset (and tool use) were applied; 'serfs' sets the serfs created in the castle.",
+  "map": {
+    "size": "auto",
+    "placement": "center",
+    "padding": "water",
+    "padding_height": null
+  },
+  "place_castles": true,
+  "consume_tools": true,
+  "players": [
+    {"enabled": true, "human": true,  "hq_slot": 0, "face": 0, "supplies": 20, "intelligence": 0,  "reproduction": 30, "wares": {}, "serfs": null},
+    {"enabled": true, "human": false, "hq_slot": 1, "face": 1, "supplies": 20, "intelligence": 20, "reproduction": 30, "wares": {}, "serfs": null},
+    {"enabled": true, "human": false, "hq_slot": 2, "face": 2, "supplies": 20, "intelligence": 20, "reproduction": 30, "wares": {}, "serfs": null},
+    {"enabled": true, "human": false, "hq_slot": 3, "face": 3, "supplies": 20, "intelligence": 20, "reproduction": 30, "wares": {}, "serfs": null}
+  ]
+}

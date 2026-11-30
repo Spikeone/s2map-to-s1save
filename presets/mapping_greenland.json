@@ -1,0 +1,91 @@
+{
+  "_comment": "S2 greenland -> S1 conversion rules. Terrain targets: S1 terrain id 0-15 or 'water' (depth by distance to coast). S1 terrain ids: 0-3 water (0 deep, 3 coast), 4 grass0 (beach), 5 grass1, 6 grass2 (high meadow), 7 grass3, 8-10 desert, 11-13 tundra (mountain, mines), 14-15 snow.",
+  "terrain": {
+    "0x00": {"name": "savannah",        "s1": 7},
+    "0x01": {"name": "mountain 1",      "s1": 11},
+    "0x02": {"name": "snow",            "s1": 15},
+    "0x03": {"name": "swamp",           "s1": "water"},
+    "0x04": {"name": "desert 1",        "s1": 9},
+    "0x05": {"name": "water",           "s1": "water"},
+    "0x06": {"name": "shallow water",   "s1": 3},
+    "0x07": {"name": "desert 2",        "s1": 10},
+    "0x08": {"name": "meadow 1",        "s1": 5},
+    "0x09": {"name": "meadow 2",        "s1": 5},
+    "0x0A": {"name": "meadow 3",        "s1": 5},
+    "0x0B": {"name": "mountain 2",      "s1": 12},
+    "0x0C": {"name": "mountain 3",      "s1": 13},
+    "0x0D": {"name": "mountain 4",      "s1": 13},
+    "0x0E": {"name": "steppe",          "s1": 7},
+    "0x0F": {"name": "flower meadow",   "s1": 5},
+    "0x10": {"name": "lava",            "s1": 10},
+    "0x12": {"name": "mountain meadow", "s1": 6},
+    "0x13": {"name": "reef water",      "s1": "water"},
+    "0x14": {"name": "lava 2",          "s1": 10},
+    "0x15": {"name": "lava 3",          "s1": 10},
+    "0x16": {"name": "lava 4",          "s1": 10},
+    "0x22": {"name": "flat mountain",   "s1": 11}
+  },
+  "terrain_default": 5,
+  "beach": false,
+
+  "height": {
+    "_comment": "s1 = clamp(round((s2 - base) * scale) + offset, 0, 31). base 'min' = lowest S2 height. scale 'auto' = 1.25 (S2 5px/step vs S1 4px/step) reduced if the map would exceed 31.",
+    "base": "min",
+    "scale": "auto",
+    "offset": 0,
+    "flatten_water": true
+  },
+
+  "trees": {
+    "_comment": "S2 tree species index -> S1 kind (tree, pine, palm, none). Variant 0-7 taken from the S2 animation offset.",
+    "0": {"name": "pine",      "s1": "pine"},
+    "1": {"name": "birch",     "s1": "tree"},
+    "2": {"name": "oak",       "s1": "tree"},
+    "3": {"name": "palm 1",    "s1": "palm"},
+    "4": {"name": "palm 2",    "s1": "palm"},
+    "5": {"name": "pineapple", "s1": "palm"},
+    "6": {"name": "cypress",   "s1": "pine"},
+    "7": {"name": "cherry",    "s1": "tree"},
+    "8": {"name": "fir",       "s1": "pine"}
+  },
+  "granite": "stone",
+
+  "environment": {
+    "_comment": "S2 landscape objects (type 0xC8/0xC9) by index -> S1 object kind. Kinds: none, tree, pine, palm, stone, sandstone, cross, stub, rock, ruin, cadaver, water_stone, cactus, dead_tree. Unlisted -> none.",
+    "0x00": {"name": "decoration (non-blocking)", "s1": "none"},
+    "0x0B": {"name": "water stone",        "s1": "water_stone"},
+    "0x15": {"name": "stranded ship",      "s1": "ruin"},
+    "0x16": {"name": "gate",               "s1": "ruin"},
+    "0x17": {"name": "open gate",          "s1": "ruin"},
+    "0x18": {"name": "stalagmite 1",       "s1": "sandstone"},
+    "0x19": {"name": "stalagmite 2",       "s1": "sandstone"},
+    "0x1A": {"name": "stalagmite 3",       "s1": "sandstone"},
+    "0x1B": {"name": "stalagmite 4",       "s1": "sandstone"},
+    "0x1C": {"name": "stalagmite 5",       "s1": "sandstone"},
+    "0x1D": {"name": "stalagmite 6",       "s1": "sandstone"},
+    "0x1E": {"name": "stalagmite 7",       "s1": "sandstone"},
+    "0x1F": {"name": "dead tree 1",        "s1": "dead_tree"},
+    "0x20": {"name": "dead tree 2",        "s1": "dead_tree"},
+    "0x21": {"name": "skeleton",           "s1": "cadaver"},
+    "0x2C": {"name": "tent",               "s1": "ruin"},
+    "0x2D": {"name": "guardhouse ruin",    "s1": "ruin"},
+    "0x2E": {"name": "tower ruin",         "s1": "ruin"},
+    "0x2F": {"name": "castle ruin",        "s1": "ruin"},
+    "0x30": {"name": "cross",              "s1": "cross"},
+    "0x31": {"name": "viking with boat",   "s1": "none"},
+    "0x32": {"name": "pile of wood",       "s1": "stub"},
+    "0x33": {"name": "whale skeleton",     "s1": "cadaver"},
+    "0x34": {"name": "whale skeleton 2",   "s1": "cadaver"},
+    "0x35": {"name": "cave",               "s1": "rock"}
+  },
+
+  "resources": {
+    "_comment": "S2 amount 1-7 -> S1 amount = round(n * amount_scale), max 31. Fish: fixed amount on S1 water vertices.",
+    "coal": "coal",
+    "iron": "iron",
+    "gold": "gold",
+    "granite": "stone",
+    "amount_scale": 4,
+    "fish_amount": 4
+  }
+}
