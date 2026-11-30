@@ -78,9 +78,13 @@ The GUI's *Save preset* writes both files into one JSON (`{"game": …, "mapping
 * **Heights:** ×1.25 (S2 5 px per step, S1 4 px), then limited to a slope of 4. Original S1 maps never exceed 4, and Serflings crashes above 8.
 * **Trees:** pine, cypress and fir → pine; birch, oak and cherry → tree; palms and pineapple → palm.
 * **Granite:** size 1–6 → stone (full to small).
-* **Landscape objects:**
-  * Decorative S2 objects (flowers, bushes, grass, mushrooms) → none.
-  * Dead trees, skeletons, stalagmites and ruins → the nearest S1 object.
+* **Landscape objects** (names from [settlers2.net](https://settlers2.net/documentation/objects/)):
+  * cactus 0x0C/0x0D → cactus
+  * bones 0x07/0x08 → skeleton
+  * dead tree 0x06 → dead tree; trunk 0x05 → stub
+  * stone in water 0x0B → water stone
+  * mushrooms, small stones, pebbles, flowers, bushes, shrubs and grass → none
+  * Unlike in S2, these S1 objects block building spots.
 * **Resources:** coal, iron, gold and granite 1–7 → S1 amount ×4. Fish → 4 per water vertex.
 
 ## How it was verified
